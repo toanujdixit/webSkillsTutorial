@@ -1,0 +1,264 @@
+export const metadata = {
+  title: "Python Scope of Variables",
+  description: "Learn about local, global, and nonlocal variables in Python and how variable scope works inside functions.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "5 min read",
+};
+
+In Python, **scope** determines where a variable can be accessed in a program.
+
+Python mainly uses local and global scopes. You can also use the `nonlocal` keyword to work with variables in an enclosing function.
+
+## Python Local Variables
+
+A **local variable** is created inside a function. It can be accessed only within that function.
+
+**Example:**
+
+In this example, `x` is created inside the `show_name()` function. Trying to access it outside the function causes a `NameError`.
+
+**Python code**
+
+```python
+def show_name():
+    x = "John"
+    print(x)
+
+show_name()
+print(x)
+```
+**Output**
+
+```text
+John
+NameError: name 'x' is not defined
+```
+
+The variable `x` is local to `show_name()`. It is not available outside the function.
+
+## Python Global Variables
+
+A **global variable** is created outside all functions. It can be accessed from different parts of the program, including inside functions.
+
+**Example:**
+
+Here, `name` is defined outside the function. The function can access and print it.
+
+**Python code**
+
+```python
+def show_name():
+    print(name)
+
+# Global variable
+name = "John"
+
+show_name()
+```
+**Output**
+
+```text
+John
+```
+
+## Local and Global Variables with the Same Name
+
+If a local variable and a global variable have the same name, the local variable is used inside the function. The global variable remains unchanged.
+
+**Example:**
+
+In this example, both variables are named `name`. The function uses its local variable, while the statement outside the function uses the global variable.
+
+**Python code**
+
+```python
+def show_name():
+    name = "Mike"
+    print(name)
+
+# Global variable
+name = "John"
+
+show_name()
+print(name)
+```
+**Output**
+
+```text
+Mike
+John
+```
+
+The local variable `name` takes priority inside `show_name()`. It does not change the global variable.
+
+## The Python `global` Keyword
+
+By default, assigning a value to a variable inside a function creates a local variable.
+
+Use the `global` keyword when you want to assign a new value to a global variable from inside a function.
+
+**Example:**
+
+The `global` keyword tells Python that `name` refers to the global variable, not a new local variable.
+
+**Python code**
+
+```python
+def update_name():
+    global name
+
+    print(name)
+
+    name = "You are learning Python"
+
+    print(name)
+
+# Global variable
+name = "Python is dynamically typed!"
+
+update_name()
+print(name)
+```
+**Output**
+
+```text
+Python is dynamically typed!
+You are learning Python
+You are learning Python
+```
+
+**Explanation:**
+
+1. The first `print()` inside the function displays the original global value.
+2. The assignment changes the global variable because of the `global` keyword.
+3. The final `print()` outside the function displays the updated value.
+
+## Local and Global Scope Example
+
+The following example demonstrates how local and global variables behave in different functions.
+
+**Example:**
+
+- `show_global()` reads the global variable.
+- `show_local()` creates a local variable with the same name.
+- `update_global()` uses the `global` keyword to change the global variable.
+
+**Python code**
+
+```python
+number = 10
+
+def show_global():
+    print("Value inside show_global():", number)
+
+def show_local():
+    number = 20
+    print("Value inside show_local():", number)
+
+def update_global():
+    global number
+    number = 30
+    print("Updated value inside update_global():", number)
+
+print("Initial global value:", number)
+
+show_global()
+print("Global value after show_global():", number)
+
+show_local()
+print("Global value after show_local():", number)
+
+update_global()
+print("Global value after update_global():", number)
+```
+**Output**
+
+```text
+Initial global value: 10
+Value inside show_global(): 10
+Global value after show_global(): 10
+Value inside show_local(): 20
+Global value after show_local(): 10
+Updated value inside update_global(): 30
+Global value after update_global(): 30
+```
+
+Notice that `show_local()` does not change the global value. However, `update_global()` changes it from `10` to `30` by using the `global` keyword.
+
+## Python `nonlocal` Keyword
+
+The `nonlocal` keyword is used inside a nested function to modify a variable from its nearest enclosing function.
+
+It does not modify a global variable. It works with a variable in an outer function.
+
+### Using the `nonlocal` Keyword
+
+**Example:**
+
+Here, `inner_function()` uses `nonlocal` to update the `value` variable created in `outer_function()`.
+
+**Python code**
+
+```python
+def outer_function():
+    value = 5
+
+    def inner_function():
+        nonlocal value
+        value = 10
+
+    inner_function()
+    print("With nonlocal:", value)
+
+outer_function()
+```
+**Output**
+
+```text
+With nonlocal: 10
+```
+
+### Without the `nonlocal` Keyword
+
+**Example:**
+
+Without `nonlocal`, assigning to `value` inside `inner_function()` creates a new local variable. The variable in `outer_function()` remains unchanged.
+
+**Python code**
+
+```python
+def outer_function():
+    value = 5
+
+    def inner_function():
+        value = 10
+
+    inner_function()
+    print("Without nonlocal:", value)
+
+outer_function()
+```
+**Output**
+
+```text
+Without nonlocal: 5
+```
+
+### Difference Between `global` and `nonlocal`
+
+| Keyword | Purpose |
+| --- | --- |
+| `global` | Refers to a variable defined in the global (module) scope. |
+| `nonlocal` | Refers to a variable in the nearest enclosing function scope. |
+
+**Remember:**
+
+- Local variables are created inside functions and are available within their function scope.
+- Global variables are defined outside functions and can be accessed throughout the module.
+- Use `global` to assign to a global variable from inside a function.
+- Use `nonlocal` to assign to a variable in an enclosing function.
+
+## What's Next?
+
+Learn about **Python Data Types** to understand the different types of values you can store in variables, such as strings, integers, floats, and booleans.

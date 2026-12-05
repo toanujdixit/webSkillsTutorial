@@ -1,0 +1,242 @@
+export const metadata = {
+  title: "Python User Input",
+  description: "Learn how to get input from users in Python using input(), prompts, type conversion, and input validation.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "5 min",
+};
+
+
+Python allows you to get information from users while a program is running.
+
+You can use the built-in `input()` function to ask a question, receive the user's response, and store it in a variable.
+
+For example, a program can ask for a user's name and then display a welcome message.
+
+## The input() Function
+
+The `input()` function pauses the program and waits for the user to enter some information.
+
+The program continues executing after the user presses Enter.
+
+**Python code**
+
+```python
+name = input()
+
+print(f"Hello {name}")
+```
+
+**Output**
+
+```text
+Anuj
+Hello Anuj
+```
+
+In this example:
+
+- `input()` waits for the user to enter a value.
+- The entered value is stored in the `name` variable.
+- `print()` displays the welcome message.
+
+The value entered by the user is assigned to the variable.
+
+## Using a Prompt
+
+You can pass a message to the `input()` function. This message is called a **prompt**.
+
+The prompt tells the user what information to enter. It appears on the same line where the user types their response.
+
+**Python code**
+
+```python
+name = input("Enter your name: ")
+
+print(f"Hello {name}")
+```
+
+**Output**
+
+```text
+Enter your name: Anuj
+Hello Anuj
+```
+
+Here, `"Enter your name: "` is the prompt displayed before the user enters a value.
+
+## Getting Multiple Inputs
+
+You can use the `input()` function as many times as needed.
+
+Python pauses at each `input()` call and waits for the user to enter a value before moving to the next statement.
+
+**Python code**
+
+```python
+name = input("Enter your name: ")
+city = input("Enter your city: ")
+color = input("Enter your favorite color: ")
+
+print(f"Hello {name}!")
+print(f"You live in {city}.")
+print(f"Your favorite color is {color}.")
+```
+
+**Output**
+
+```text
+Enter your name: Anuj
+Enter your city: Jaipur
+Enter your favorite color: Blue
+Hello Anuj!
+You live in Jaipur.
+Your favorite color is Blue.
+```
+
+Each input is stored in a separate variable:
+
+- `name` stores the user's name.
+- `city` stores the user's city.
+- `color` stores the favorite color.
+
+## Input Numbers
+
+The `input()` function always returns the entered value as a **string**, even when the user enters a number.
+
+For example, if the user enters `25`, Python receives `"25"` as a string, not `25` as an integer.
+
+You can use type conversion functions such as `int()` and `float()` to convert the input into a number.
+
+### Convert Input to an Integer
+
+Use `int()` when you want the user to enter a whole number.
+
+**Python code**
+
+```python
+age = int(input("Enter your age: "))
+
+print(age)
+print(type(age))
+```
+
+**Output**
+
+```text
+Enter your age: 25
+25
+<class 'int'>
+```
+
+The `int()` function converts the input string into an integer.
+
+### Convert Input to a Float
+
+Use `float()` when you want the user to enter a number that may contain a decimal point.
+
+**Python code**
+
+```python
+price = float(input("Enter the price: "))
+
+print(price)
+print(type(price))
+```
+
+**Output**
+
+```text
+Enter the price: 99.50
+99.5
+<class 'float'>
+```
+
+The `float()` function converts the input string into a floating-point number.
+
+### Example: Calculate the Square Root
+
+You can use the `math.sqrt()` function to calculate the square root of a number.
+
+Convert the input to a number before passing it to `math.sqrt()`.
+
+**Python code**
+
+```python
+import math
+
+number = float(input("Enter a number: "))
+
+result = math.sqrt(number)
+
+print(f"The square root of {number} is {result}")
+```
+
+**Output**
+
+```text
+Enter a number: 25
+The square root of 25.0 is 5.0
+```
+
+The `float()` function converts the user's input into a number, and `math.sqrt()` calculates its square root.
+
+## Validate User Input
+
+It is good practice to validate user input before using it.
+
+For example, if a program expects a number but the user enters text such as `"hello"`, converting that text with `int()` or `float()` raises a `ValueError`.
+
+You can use `try` and `except` to handle invalid input and ask the user to try again.
+
+**Python code**
+
+```python
+while True:
+    try:
+        number = float(input("Enter a number: "))
+        break
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+print(f"You entered: {number}")
+```
+
+**Output**
+
+```text
+Enter a number: hello
+Invalid input. Please enter a number.
+Enter a number: 25
+You entered: 25.0
+```
+
+In this example:
+
+1. `while True` keeps the program asking for input.
+2. `try` attempts to convert the entered value into a float.
+3. If the conversion succeeds, `break` exits the loop.
+4. If the user enters an invalid value, `except ValueError` displays an error message.
+5. The loop then asks the user again.
+
+The program continues until the user enters a valid number.
+
+## Important Points
+
+- Use `input()` to get information from the user.
+- Use a prompt to tell the user what to enter.
+- You can call `input()` multiple times in one program.
+- `input()` always returns a string.
+- Use `int()` to convert input into an integer.
+- Use `float()` to convert input into a floating-point number.
+- Use `try` and `except` to handle invalid input.
+
+## Quick Reference
+
+| Function | Purpose | Example |
+| --- | --- | --- |
+| `input()` | Gets input as a string | `name = input("Name: ")` |
+| `int()` | Converts a value to an integer | `age = int(input("Age: "))` |
+| `float()` | Converts a value to a float | `price = float(input("Price: "))` |
+| `type()` | Checks the data type | `type(age)` |
+

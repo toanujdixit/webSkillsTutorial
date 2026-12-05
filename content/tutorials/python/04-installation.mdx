@@ -1,0 +1,87 @@
+export const metadata = {
+  title: "Install Python",
+  description: "Check whether Python is installed and follow the steps to install it on Windows, macOS, or Linux.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "3 min read",
+};
+
+Python is free and works on Windows, macOS, and Linux. Before installing
+it, check whether Python 3 is already available on your computer.
+
+## Check Python Installation
+
+Open Command Prompt or PowerShell on Windows, or Terminal on macOS and
+Linux.
+
+Run:
+
+```bash
+python --version
+```
+
+If this command is not recognised, try:
+
+```bash
+python3 --version
+```
+
+On Windows, you can also try:
+
+```powershell
+py --version
+```
+
+If Python is installed, you will see a version number, for example:
+
+```text
+Python 3.x.x
+```
+
+## Download and Install Python
+
+Download Python from the official website: <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Download Python</a>
+
+> Choose the latest stable Python 3 release for your operating system.
+
+### Windows
+
+1. Download the recommended Windows installer from the Python website: <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Download Python | Python.org</a>
+2. Open the installer and follow the installation instructions.
+3. If you see the option to add Python to `PATH`, enable it.
+4. Open a new Command Prompt or PowerShell window and check the
+   installation:
+
+```powershell
+python --version
+```
+
+You can also use:
+
+```powershell
+py --version
+```
+
+
+Intallation on Ubuntu
+---------------------
+
+Open Terminal and update the package list:
+
+```bash
+sudo apt update
+```
+
+Install Python 3:
+
+```bash
+sudo apt install python3
+```
+
+Check the installation:
+
+```bash
+python3 --version
+```
+
+**Note:** On Ubuntu, use `python3` to run Python programs.

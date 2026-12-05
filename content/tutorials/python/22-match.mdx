@@ -1,0 +1,227 @@
+export const metadata = {
+  title: "Python Match Statement",
+  description:
+    "Learn how to use Python match statements, combine values with OR patterns, add default cases, and use if guards.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "8 min read",
+};
+
+The `match` statement lets you compare a value with several possible patterns and run the code for the first pattern that matches.
+
+Python introduced `match` in **Python 3.10**. It is useful when you have several possible cases to handle.
+
+## What is `match`?
+
+A `match` statement checks a value against one or more `case` patterns.
+
+```python
+action = "start"
+
+match action:
+    case "start":
+        print("Starting...")
+    case "stop":
+        print("Stopping...")
+```
+
+**Output**
+
+```text
+Starting...
+```
+
+Python compares `action` with each `case`. When a case matches, its indented code runs.
+
+## Why is `match` useful?
+
+You can use `match` instead of writing many `if` and `elif` comparisons when checking one value against several choices.
+
+It can make code easier to read when:
+
+- A value has many possible cases.
+- Several values should run the same code.
+- You need a catch-all case for anything not matched.
+- A case should only match when an additional condition is true.
+
+Use `if` and `elif` for simple conditions or comparisons such as `age > 18`. Use `match` when selecting between clearly defined patterns or choices.
+
+## Basic syntax
+
+```python
+match value:
+    case pattern1:
+        # Code for pattern1
+    case pattern2:
+        # Code for pattern2
+    case _:
+        # Code if no earlier case matches
+```
+
+- `match` is followed by the value you want to check.
+- `case` defines a pattern to compare against.
+- `case _` is the catch-all case, similar to `else`.
+
+## Example: Match a user action
+
+```python
+action = "save"
+is_admin = True
+
+match action:
+    case "open" | "view":
+        print("Opening the item")
+
+    case "save" if is_admin:
+        print("Item saved")
+
+    case "save":
+        print("You do not have permission to save")
+
+    case _:
+        print("Unknown action")
+```
+
+**Output**
+
+```text
+Item saved
+```
+
+### Explanation line by line
+
+1. `action = "save"` stores the action that we want to check.
+2. `is_admin = True` stores whether the user has permission to save.
+3. `match action:` starts matching the value of `action`.
+4. `case "open" | "view":` matches if `action` is either `"open"` or `"view"`. The `|` symbol combines patterns as an OR.
+5. `print("Opening the item")` runs if the previous case matches.
+6. `case "save" if is_admin:` matches `"save"` only when `is_admin` is also `True`. The `if` part is called a **guard**.
+7. `print("Item saved")` runs when both the pattern and its guard match.
+8. `case "save":` handles `"save"` when the guarded case above does not match—for example, when `is_admin` is `False`.
+9. `print("You do not have permission to save")` displays the permission message.
+10. `case _:` matches any value not handled by the earlier cases.
+11. `print("Unknown action")` runs for an unrecognized action.
+
+Python checks cases from top to bottom and runs the first matching case. In this example, the guarded `"save"` case is checked before the unguarded `"save"` case.
+
+## What is the default case?
+
+In a `match` statement, `case _:` is commonly used as the **default case** or **fallback case**.
+
+The underscore `_` is a wildcard pattern. It matches any value that reaches it.
+
+```python
+color = "purple"
+
+match color:
+    case "red":
+        print("Red color")
+    case "blue":
+        print("Blue color")
+    case _:
+        print("Other color")
+```
+
+**Output**
+
+```text
+Other color
+```
+
+Here, `"purple"` does not match `"red"` or `"blue"`, so the default case runs.
+
+> `case _` is not a default value assigned to a variable. It is a fallback pattern inside `match`.
+
+## How to combine values
+
+Use the `|` symbol to combine multiple patterns in one `case`. It means **OR**.
+
+```python
+day = "Saturday"
+
+match day:
+    case "Saturday" | "Sunday":
+        print("Weekend")
+    case _:
+        print("Weekday")
+```
+
+**Output**
+
+```text
+Weekend
+```
+
+The first case matches if `day` is `"Saturday"` **or** `"Sunday"`. You do not need to write two separate cases when both values should run the same code.
+
+## Can we add `if` statements as guards?
+
+Yes. You can add an `if` condition after a pattern. This is called a **guard**.
+
+A case matches only when:
+
+1. The pattern matches.
+2. The guard condition is `True`.
+
+```python
+number = 15
+
+match number:
+    case n if n > 0:
+        print("Positive number")
+    case n if n < 0:
+        print("Negative number")
+    case _:
+        print("Zero")
+```
+
+**Output**
+
+```text
+Positive number
+```
+
+### How the guard works
+
+- `case n if n > 0:` matches the value and assigns it to `n`; then it checks whether `n > 0`.
+- If the condition is `True`, the case runs.
+- If the condition is `False`, Python continues checking the next case.
+- `case _:` handles the value if no earlier case matches.
+
+You can also combine values and add a guard:
+
+```python
+action = "save"
+is_admin = True
+
+match action:
+    case "save" | "delete" if is_admin:
+        print("Action allowed")
+    case _:
+        print("Action not allowed")
+```
+
+**Output**
+
+```text
+Action allowed
+```
+
+The case matches when `action` is `"save"` or `"delete"`, and `is_admin` is `True`.
+
+## Quick summary
+
+| Feature | Meaning |
+|---|---|
+| `match value:` | Check a value against patterns |
+| `case "a":` | Match a specific value |
+| `case "a" \| "b":` | Match either value |
+| `case _:` | Catch-all or default case |
+| `case pattern if condition:` | Match only when the guard is true |
+
+## Practice
+
+1. Create a `match` statement that prints `"Small"` for `"S"`, `"Medium"` for `"M"`, and `"Large"` for `"L"`.
+2. Combine `"Monday"` and `"Tuesday"` in one case and print `"Start of week"`.
+3. Use `case _` to print `"Invalid choice"` for any other value.
+4. Use a guard to print `"Adult"` when an age is 18 or above, and `"Minor"` otherwise.

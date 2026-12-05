@@ -1,0 +1,178 @@
+export const metadata = {
+  title: "Python Syntax and Indentation",
+  description: "Learn Python's basic writing rules, including indentation, semicolons, and comments.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "4 min read",
+};
+
+Python syntax refers to the rules for writing Python code.
+
+You can write and run Python code in two ways:
+
+-   **Interactive Shell:** Type Python code directly into the command
+    line.
+-   **Python File:** Write code in a file with the `.py` extension and
+    run it.
+
+To run a Python file, use:
+
+``` bash
+python helloWorld.py
+```
+
+On some systems, you may need to use `python3` instead:
+
+``` bash
+python3 helloWorld.py
+```
+
+# Python Indentation
+
+Unlike languages such as Java and C++, Python does not use curly braces
+(`{}`) to define blocks of code. Instead, it uses **indentation**
+(spaces at the beginning of a line).
+
+Indentation tells Python which statements belong to a block of code.
+
+**Example:**
+
+``` python
+a = 10
+b = 5
+
+if a > b:
+    print("a is greater than b")
+```
+
+**Output:**
+
+``` text
+a is greater than b
+```
+
+Notice that the `print()` statement is indented. It belongs to the `if`
+block.
+
+### Indentation Rules
+
+-   Use **4 spaces** for each indentation level. This is the recommended
+    Python style.
+-   Statements within the same block must have consistent indentation.
+-   Indentation is required after statements that start a code block,
+    such as `if`, `for`, `while`, and `def`.
+-   Incorrect indentation can cause an `IndentationError`.
+
+**Incorrect Indentation:**
+
+``` python
+if a > b:
+print("a is greater than b")
+```
+
+**Output:**
+
+``` text
+IndentationError: expected an indented block
+```
+
+**Tip:** Most Python code editors automatically insert 4 spaces when you
+press the Tab key.
+
+# Python Semicolons
+
+You can use a semicolon (`;`) to separate multiple simple statements on
+the same line.
+
+**Example:**
+
+``` python
+print("Good"); print("morning")
+```
+
+**Output:**
+
+``` text
+Good
+morning
+```
+
+Semicolons are optional in Python. It is usually better to write each
+statement on a separate line because this makes your code easier to
+read.
+
+**Recommended style:**
+
+``` python
+print("Good")
+print("morning")
+```
+
+# Python Comments
+
+Comments are notes in your code. They help explain what the code does,
+make code easier to understand, and let you temporarily prevent a line
+of code from running while testing.
+
+A single-line comment starts with the hash symbol (`#`). Python ignores
+everything after `#` on that line.
+
+**Example:**
+
+``` python
+# Display a welcome message
+print("Welcome to Python!")
+```
+
+**Output:**
+
+``` text
+Welcome to Python!
+```
+
+You can also use a comment to temporarily disable a line of code:
+
+``` python
+# print("This line will not run")
+print("This line will run")
+```
+
+**Output:**
+
+``` text
+This line will run
+```
+
+## Multi-line Comments
+
+Python does not have a special syntax for multi-line comments. To write
+a comment across multiple lines, start each line with `#`.
+
+**Example:**
+
+``` python
+# This program displays
+# a welcome message
+# on the screen.
+
+print("Welcome to Python!")
+```
+
+**Output:**
+
+``` text
+Welcome to Python!
+```
+
+You may also see triple quotes (`'''` or `"""`) used for text spanning
+multiple lines. These create multi-line strings, not comments. They are
+commonly used for documentation strings (docstrings) in modules,
+functions, and classes.
+
+**Tip:** Use `#` for comments. Use triple-quoted strings for docstrings
+or multi-line text.
+
+## What's Next?
+
+Learn about **Python Variables** to understand how to store and use data
+in your programs.

@@ -1,0 +1,451 @@
+export const metadata = {
+  title: "Python Data Types",
+  description: "Learn about Python data types, including numeric, sequence, boolean, set, dictionary, binary, and None types, with simple examples.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "7 min read",
+};
+
+A **data type** describes the kind of value a variable stores, such as a number, text, or collection of values.
+
+Python is dynamically typed, so you do not need to declare a variable's type. Python determines the type from the value assigned to it. Use the `type()` function to check a value's type.
+
+## Python Built-in Data Types
+
+Here are the main groups of commonly used Python built-in data types:
+
+| Category | Data types |
+| --- | --- |
+| Numeric | `int`, `float`, `complex` |
+| Sequence | `str`, `list`, `tuple`, `range` |
+| Boolean | `bool` |
+| Set | `set`, `frozenset` |
+| Mapping (dictionary) | `dict` |
+| Binary | `bytes`, `bytearray`, `memoryview` |
+| None | `NoneType` |
+
+Let's understand each category with examples.
+
+## 1. Numeric Data Types
+
+Numeric data types are used to store numbers. Python has three numeric data types:
+
+- `int` – stores whole numbers.
+- `float` – stores floating-point numbers, which are commonly used for values with a fractional part.
+- `complex` – stores complex numbers with a real and an imaginary part.
+
+### Integer (`int`)
+
+An integer is a whole number without a decimal point. It can be positive, negative, or zero.
+
+**Example:**
+
+```python
+age = 25
+temperature = -5
+count = 0
+
+print(age)
+print(type(age))
+```
+
+**Output**
+
+```text
+25
+<class 'int'>
+```
+
+### Float (`float`)
+
+A float represents a floating-point number. It is commonly written with a decimal point and can also use scientific notation. Floating-point values are approximations for many decimal fractions.
+
+**Example:**
+
+```python
+price = 99.50
+temperature = -2.5
+
+print(price)
+print(type(price))
+```
+
+**Output**
+
+```text
+99.5
+<class 'float'>
+```
+
+**Note:** A `float` is not always an exact representation of a decimal value. For example, some decimal fractions cannot be represented exactly in binary floating-point.
+
+### Complex (`complex`)
+
+A complex number contains a real part and an imaginary part. Python uses `j` to represent the imaginary part.
+
+**Example:**
+
+```python
+number = 3 + 5j
+
+print(number)
+print(type(number))
+```
+
+**Output**
+
+```text
+(3+5j)
+<class 'complex'>
+```
+
+In `3 + 5j`, `3` is the real part and `5j` is the imaginary part. Python uses `j` (not `i`) for the imaginary unit.
+
+## 2. Sequence Data Types
+
+Sequence data types store multiple items in a specific order. Python has four commonly used built-in sequence types:
+
+- `str` – stores text.
+- `list` – stores an ordered, changeable collection.
+- `tuple` – stores an ordered, unchangeable collection.
+- `range` – represents a sequence of numbers.
+
+### String (`str`)
+
+A string is used to store text. You can create a string using single quotes or double quotes.
+
+**Example:**
+
+```python
+name = "John"
+message = 'Hello Python'
+
+print(name)
+print(type(name))
+```
+
+**Output**
+
+```text
+John
+<class 'str'>
+```
+
+### List (`list`)
+
+A list stores multiple items in a single variable. Lists are ordered and changeable, and they allow duplicate values.
+
+Lists are created using square brackets (`[]`).
+
+**Example:**
+
+```python
+fruits = ["apple", "banana", "cherry"]
+
+print(fruits)
+print(type(fruits))
+```
+
+**Output**
+
+```text
+['apple', 'banana', 'cherry']
+<class 'list'>
+```
+
+### Tuple (`tuple`)
+
+A tuple stores multiple items in a single variable. Tuples are ordered and immutable, which means their elements cannot be reassigned after the tuple is created. They also allow duplicate values.
+
+Tuples are usually created using parentheses (`()`).
+
+**Example:**
+
+```python
+colors = ("red", "green", "blue")
+
+print(colors)
+print(type(colors))
+```
+
+**Output**
+
+```text
+('red', 'green', 'blue')
+<class 'tuple'>
+```
+
+### Range (`range`)
+
+A range represents a sequence of numbers. It is commonly used with `for` loops.
+
+**Example:**
+
+```python
+numbers = range(1, 5)
+
+print(list(numbers))
+print(type(numbers))
+```
+
+**Output**
+
+```text
+[1, 2, 3, 4]
+<class 'range'>
+```
+
+The `range(1, 5)` expression starts at `1` and stops before `5`. The stop value is not included.
+
+## 3. Boolean Data Type (`bool`)
+
+The Boolean data type stores one of two values: `True` or `False`.
+
+Booleans are commonly used in conditions and comparisons.
+
+**Example:**
+
+```python
+is_active = True
+is_completed = False
+
+print(is_active)
+print(type(is_active))
+```
+
+**Output**
+
+```text
+True
+<class 'bool'>
+```
+
+**Note:** Python uses capital letters for Boolean values: `True` and `False`. Although `bool` is technically a subclass of `int` in Python, treat Boolean values as a separate data type when learning the basics.
+
+## 4. Set Data Types
+
+A set stores unique items in a single variable.
+
+Sets are unordered, do not allow duplicate values, and are changeable. This means you cannot rely on their display order or access items by position. Python provides two set types:
+
+- `set` – a changeable collection of unique items.
+- `frozenset` – an unchangeable collection of unique items.
+
+### Set (`set`)
+
+A set is created using curly brackets (`{}`) with comma-separated values. Duplicate values are automatically removed.
+
+**Example:**
+
+```python
+fruits = {"apple", "banana", "apple"}
+
+print(sorted(fruits))
+print(type(fruits))
+```
+
+**Output**
+
+```text
+['apple', 'banana']
+<class 'set'>
+```
+
+The `sorted()` function is used here to display the set values in a predictable order. A set itself does not maintain an item order, so its items may appear in a different order when printed.
+
+**Note:** To create an empty set, use `set()`. Empty curly brackets (`{}`) create an empty dictionary, not an empty set.
+
+### Frozen Set (`frozenset`)
+
+A `frozenset` is similar to a set, but it is immutable. You cannot add or remove items after it is created.
+
+**Example:**
+
+```python
+numbers = frozenset([1, 2, 3])
+
+print(sorted(numbers))
+print(type(numbers))
+```
+
+**Output**
+
+```text
+[1, 2, 3]
+<class 'frozenset'>
+```
+
+## 5. Dictionary Data Type (`dict`)
+
+A dictionary stores data as **key-value pairs**. Each key is used to access its associated value.
+
+Dictionaries are changeable and preserve insertion order (in Python 3.7 and later). Keys must be unique. Dictionary keys must also be hashable, such as strings, numbers, or tuples containing only hashable items.
+
+A dictionary is created using curly brackets (`{}`), with each key and value separated by a colon (`:`).
+
+**Example:**
+
+```python
+student = {
+    "name": "John",
+    "age": 20,
+    "grade": "A"
+}
+
+print(student["name"])
+print(type(student))
+```
+
+**Output**
+
+```text
+John
+<class 'dict'>
+```
+
+In this example, `"name"`, `"age"`, and `"grade"` are keys. Their associated values are `"John"`, `20`, and `"A"`. You can use a key to retrieve its value, as shown with `student["name"]`.
+
+## 6. Binary Data Types
+
+Binary data types are used to work with data in byte form. Python provides three built-in binary types:
+
+- `bytes` – an immutable sequence of bytes.
+- `bytearray` – a changeable sequence of bytes.
+- `memoryview` – provides access to the internal data of a binary object without copying it.
+
+### Bytes (`bytes`)
+
+A `bytes` object stores a sequence of byte values. Each byte must be in the range `0` to `255`.
+
+**Example:**
+
+```python
+data = bytes([65, 66, 67])
+
+print(data)
+print(type(data))
+```
+
+**Output**
+
+```text
+b'ABC'
+<class 'bytes'>
+```
+
+### Bytearray (`bytearray`)
+
+A `bytearray` is similar to `bytes`, but its values can be changed.
+
+**Example:**
+
+```python
+data = bytearray([65, 66, 67])
+data[0] = 68
+
+print(data)
+print(type(data))
+```
+
+**Output**
+
+```text
+bytearray(b'DBC')
+<class 'bytearray'>
+```
+
+### Memoryview (`memoryview`)
+
+A `memoryview` provides access to the data of a bytes-like object without copying the underlying data.
+
+**Example:**
+
+```python
+data = bytes([65, 66, 67])
+view = memoryview(data)
+
+print(view[0])
+print(type(view))
+```
+
+**Output**
+
+```text
+65
+<class 'memoryview'>
+```
+
+## 7. None Data Type (`NoneType`)
+
+The `None` value represents the absence of a value. It is commonly used as a placeholder or as the result of a function that does not return another value explicitly.
+
+The data type of `None` is `NoneType`. Python's `None` value is written with a capital `N`.
+
+**Example:**
+
+```python
+result = None
+
+print(result)
+print(type(result))
+```
+
+**Output**
+
+```text
+None
+<class 'NoneType'>
+```
+
+**Note:** `None` is a special value. It is not the same as `0`, `False`, an empty string (`""`), or an empty collection.
+
+## Checking Data Types with `type()`
+
+You can use the `type()` function to check the data type of any value or variable.
+
+**Example:**
+
+```python
+name = "John"
+age = 25
+price = 99.5
+is_active = True
+
+print(type(name))
+print(type(age))
+print(type(price))
+print(type(is_active))
+```
+
+**Output**
+
+```text
+<class 'str'>
+<class 'int'>
+<class 'float'>
+<class 'bool'>
+```
+
+## Quick Reference
+
+| Data type | Example | Description |
+| --- | --- | --- |
+| `int` | `25` | Whole number |
+| `float` | `10.5` | Decimal number |
+| `complex` | `3 + 5j` | Complex number |
+| `str` | `"Hello"` | Text |
+| `list` | `[1, 2, 3]` | Ordered, changeable collection |
+| `tuple` | `(1, 2, 3)` | Ordered, immutable collection |
+| `range` | `range(5)` | Sequence of numbers |
+| `bool` | `True` | Boolean value |
+| `set` | `{1, 2, 3}` | Collection of unique items |
+| `frozenset` | `frozenset([1, 2])` | Unchangeable set |
+| `dict` | `{"name": "John"}` | Key-value pairs |
+| `bytes` | `b"ABC"` | Immutable binary data |
+| `bytearray` | `bytearray([65, 66])` | Changeable binary data |
+| `memoryview` | `memoryview(b"ABC")` | View of binary data |
+| `NoneType` | `None` | Absence of a value |
+
+## What's Next?
+
+Learn about **Python Type Casting** to understand how to convert values from one data type to another using functions such as `int()`, `float()`, and `str()`.

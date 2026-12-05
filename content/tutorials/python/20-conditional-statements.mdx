@@ -1,0 +1,618 @@
+export const metadata = {
+  title: "Python Conditional Statements",
+  description:
+    "Learn how to use if, elif, else, shorthand if, logical operators, nested if, and pass statements in Python.",
+  subject: "Python",
+  difficulty: "Beginner",
+  readingTime: "10 min read",
+};
+
+
+## 1. What are Logical Conditions?
+
+Logical conditions are expressions that Python evaluates as `True` or `False`. They help a program make decisions.
+
+Examples:
+- If a student gets 40 or more marks, they pass.
+- If a person is 18 or older, they may be eligible to vote.
+- If a temperature is below 10, it may be considered cold.
+
+### Comparison operators
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `==` | Equal to | `x == 10` |
+| `!=` | Not equal to | `x != 10` |
+| `>` | Greater than | `x > 10` |
+| `<` | Less than | `x < 10` |
+| `>=` | Greater than or equal to | `x >= 10` |
+| `<=` | Less than or equal to | `x <= 10` |
+
+### Example: Compare values
+
+```python
+x = 10
+
+print(x == 10)  # True
+print(x == 5)   # False
+print(x > 5)    # True
+print(x != 10)  # False
+```
+
+Output:
+
+```text
+True
+False
+True
+False
+```
+
+Remember: `=` assigns a value, while `==` compares two values.
+
+---
+
+## 2. What is an If Statement?
+
+An `if` statement executes a block of code only when its condition is `True`.
+
+### Syntax
+
+```python
+if condition:
+    # Code runs when condition is True
+```
+
+Python checks the condition:
+- If it is `True`, the indented code runs.
+- If it is `False`, the indented code is skipped.
+
+### Example: Check student marks
+
+```python
+marks = 75
+
+if marks >= 40:
+    print("Student has passed")
+```
+
+Output:
+
+```text
+Student has passed
+```
+
+Python checks `marks >= 40`. Since 75 is greater than or equal to 40, the condition is `True` and the print statement runs.
+
+### When the condition is False
+
+```python
+marks = 25
+
+if marks >= 40:
+    print("Student has passed")
+
+print("Result checked")
+```
+
+Output:
+
+```text
+Result checked
+```
+
+The first print statement is skipped. The second print statement runs because it is outside the `if` block.
+
+### Indentation
+
+Indentation identifies the code that belongs to an `if` statement.
+
+```python
+age = 20
+
+if age >= 18:
+    print("You are an adult")
+    print("You can apply for a driving licence")
+```
+
+Both print statements are part of the `if` block.
+
+---
+
+## 3. What is an Elif Statement?
+
+`elif` means **else if**. It checks another condition when the preceding `if` or `elif` condition was `False`.
+
+You can use multiple `elif` statements.
+
+### Syntax
+
+```python
+if condition1:
+    # Runs if condition1 is True
+elif condition2:
+    # Runs if condition1 is False and condition2 is True
+elif condition3:
+    # Runs if the previous conditions are False
+```
+
+### Example: Grade calculation
+
+```python
+marks = 85
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 80:
+    print("Grade B")
+elif marks >= 70:
+    print("Grade C")
+elif marks >= 40:
+    print("Grade D")
+```
+
+Output:
+
+```text
+Grade B
+```
+
+Python checks conditions from top to bottom. When it finds the first `True` condition, it runs that block and skips the remaining conditions.
+
+---
+
+## 4. What is an Else Statement?
+
+An `else` statement runs when the `if` and any preceding `elif` conditions are all `False`.
+
+An `else` statement does not have a condition.
+
+### Syntax
+
+```python
+if condition:
+    # Runs if condition is True
+else:
+    # Runs if condition is False
+```
+
+### Example: Pass or fail
+
+```python
+marks = 30
+
+if marks >= 40:
+    print("Pass")
+else:
+    print("Fail")
+```
+
+Output:
+
+```text
+Fail
+```
+
+### Using If, Elif and Else together
+
+```python
+marks = 65
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 40:
+    print("Grade C")
+else:
+    print("Fail")
+```
+
+Output:
+
+```text
+Grade C
+```
+
+The `else` block runs only if all conditions above it are `False`.
+
+---
+
+## 5. Shorthand If
+
+A shorthand `if` lets you write a simple `if` statement on one line. It is useful for short, simple actions.
+
+### Normal If
+
+```python
+age = 20
+
+if age >= 18:
+    print("You are eligible to vote")
+```
+
+### Shorthand If
+
+```python
+age = 20
+
+if age >= 18: print("You are eligible to vote")
+```
+
+Output:
+
+```text
+You are eligible to vote
+```
+
+Both versions work in the same way.
+
+### Shorthand If-Else (Conditional Expression)
+
+Python also supports a one-line `if-else` expression.
+
+Syntax:
+
+```python
+value_if_true if condition else value_if_false
+```
+
+Example:
+
+```python
+marks = 75
+
+result = "Pass" if marks >= 40 else "Fail"
+
+print(result)
+```
+
+Output:
+
+```text
+Pass
+```
+
+If `marks >= 40` is `True`, `result` becomes `"Pass"`. Otherwise, it becomes `"Fail"`.
+
+### Example: Find the greater number
+
+```python
+a = 10
+b = 20
+
+greater = a if a > b else b
+
+print(greater)
+```
+
+Output:
+
+```text
+20
+```
+
+Use shorthand expressions for simple decisions. For more complex logic, normal `if-else` statements are usually easier to read.
+
+---
+
+## 6. Logical Operators: And, Or and Not
+
+Logical operators combine conditions or reverse a condition's result.
+
+| Operator | Meaning |
+|---|---|
+| `and` | `True` when both conditions are `True` |
+| `or` | `True` when at least one condition is `True` |
+| `not` | Reverses `True` to `False` and `False` to `True` |
+
+### 6.1 And Operator
+
+The `and` operator returns `True` only when both conditions are `True`.
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| True | True | True |
+| True | False | False |
+| False | True | False |
+| False | False | False |
+
+Example:
+
+```python
+age = 20
+has_id = True
+
+if age >= 18 and has_id:
+    print("Entry allowed")
+else:
+    print("Entry denied")
+```
+
+Output:
+
+```text
+Entry allowed
+```
+
+Both conditions are `True`, so the `and` expression is `True`.
+
+### 6.2 Or Operator
+
+The `or` operator returns `True` when at least one condition is `True`.
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| True | True | True |
+| True | False | True |
+| False | True | True |
+| False | False | False |
+
+Example:
+
+```python
+day = "Sunday"
+
+if day == "Saturday" or day == "Sunday":
+    print("It's a weekend")
+else:
+    print("It's a working day")
+```
+
+Output:
+
+```text
+It's a weekend
+```
+
+At least one condition is `True`, so the `or` expression is `True`.
+
+### 6.3 Not Operator
+
+The `not` operator reverses the result of a condition.
+
+| Condition | Result of `not` |
+|---|---|
+| True | False |
+| False | True |
+
+Example:
+
+```python
+is_raining = False
+
+if not is_raining:
+    print("You can go outside")
+else:
+    print("Take an umbrella")
+```
+
+Output:
+
+```text
+You can go outside
+```
+
+Because `is_raining` is `False`, `not is_raining` becomes `True`.
+
+### Combining Logical Operators
+
+```python
+age = 25
+salary = 50000
+has_job = True
+
+if age >= 18 and salary >= 30000 and has_job:
+    print("Loan eligibility criteria met")
+else:
+    print("Loan eligibility criteria not met")
+```
+
+Output:
+
+```text
+Loan eligibility criteria met
+```
+
+All three conditions must be `True` because they are connected using `and`.
+
+---
+
+## 7. Nested If Statement
+
+A **nested if** is an `if` statement inside another `if` statement.
+
+It is useful when a second condition should be checked only after the first condition is `True`.
+
+### Syntax
+
+```python
+if condition1:
+    if condition2:
+        # Runs when both conditions are True
+```
+
+### Example: Login system
+
+```python
+username = "admin"
+password = "python123"
+
+if username == "admin":
+    if password == "python123":
+        print("Login successful")
+    else:
+        print("Incorrect password")
+else:
+    print("Incorrect username")
+```
+
+Output:
+
+```text
+Login successful
+```
+
+Python first checks the username. If it is correct, Python enters the outer `if` block and checks the password.
+
+### Example: Driving eligibility
+
+```python
+age = 20
+has_license = True
+
+if age >= 18:
+    if has_license:
+        print("You can drive")
+    else:
+        print("You need a driving licence")
+else:
+    print("You are too young to drive")
+```
+
+Output:
+
+```text
+You can drive
+```
+
+The inner `if` statement is checked only when the outer condition is `True`.
+
+---
+
+## 8. Pass Statement
+
+The `pass` statement is a placeholder. It does nothing when executed.
+
+It is useful when Python requires a statement but you want to write the code later.
+
+### Why do we need Pass?
+
+Python does not allow an empty `if` block.
+
+This code causes an error:
+
+```python
+age = 20
+
+if age >= 18:
+```
+
+Python expects an indented statement after the condition.
+
+### Correct example using Pass
+
+```python
+age = 20
+
+if age >= 18:
+    pass
+
+print("Program completed")
+```
+
+Output:
+
+```text
+Program completed
+```
+
+The condition is `True`, so Python executes `pass`. Since `pass` does nothing, the program continues to the next statement.
+
+### Pass as a placeholder
+
+```python
+marks = 85
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 80:
+    pass
+elif marks >= 70:
+    print("Grade C")
+else:
+    print("Fail")
+```
+
+Output:
+
+```text
+```
+
+There is no output. The second condition is `True`, so Python executes `pass` and skips the remaining conditions in the chain.
+
+**Important:** `pass` does not mean "check the next condition." It simply does nothing.
+
+---
+
+## 9. Quick Revision
+
+| Topic | Purpose |
+|---|---|
+| Logical condition | Checks whether an expression is `True` or `False` |
+| `if` | Executes code when a condition is `True` |
+| `elif` | Checks another condition if previous conditions are `False` |
+| `else` | Executes when all previous conditions are `False` |
+| Shorthand `if` | Writes a simple `if` statement on one line |
+| `and` | Requires both conditions to be `True` |
+| `or` | Requires at least one condition to be `True` |
+| `not` | Reverses a condition's result |
+| Nested `if` | Places one `if` statement inside another |
+| `pass` | Does nothing; used as a placeholder |
+
+---
+
+## 10. Practice Questions
+
+Try to solve these questions without looking at the examples.
+
+### Question 1: Check Positive or Negative
+
+Create a variable `number`.
+
+If the number is greater than 0, print `"Positive"`. Otherwise, print `"Not positive"`.
+
+### Question 2: Check Voting Eligibility
+
+Create a variable `age`.
+
+If age is 18 or greater, print `"Eligible to vote"`. Otherwise, print `"Not eligible"`.
+
+### Question 3: Check Weekend
+
+Create a variable `day`.
+
+Use the `or` operator to check whether the day is Saturday or Sunday. Print `"Weekend"` if either condition is `True`.
+
+### Question 4: Check Login
+
+Create these variables:
+
+```python
+username = "admin"
+password = "12345"
+```
+
+Use nested `if` statements to check the username and password. Print `"Login successful"` only when both are correct.
+
+### Question 5: Use Shorthand If-Else
+
+Create a variable `marks`.
+
+Use a shorthand if-else expression to assign `"Pass"` or `"Fail"` to a variable named `result`. Print the result.
+
+### Question 6: Use Pass
+
+Create an `if` statement that checks whether `marks` is greater than 90.
+
+Use `pass` inside the block. Print `"Program completed"` after the `if` statement.
+
+---
+
+## Final Note
+
+Conditional statements are an important part of Python programming. They allow a program to make decisions based on user input, variables, calculations and other conditions.
+
+Once you understand `if`, `elif`, `else` and logical operators, you can build programs such as student result systems, login systems, eligibility checkers, banking validations, menu-driven applications and simple games.
+
+Practice writing different conditions and observe how the output changes when you change the variable values.
